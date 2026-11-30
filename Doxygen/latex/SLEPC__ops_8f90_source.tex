@@ -1611,359 +1611,364 @@
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01607}01607\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \&}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01608}01608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\#\ \ \ \ \ (MISHKA\ normalization)'}}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01609}01609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01610}01610\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ select}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01611}01611\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01612}01612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \textcolor{stringliteral}{'\#\ Eigenvalues'}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01613}01613\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01614}01614\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01615}01615\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(temp\_output\_str,format\_head)\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01616}01616\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\#\ \ I\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '},\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01617}01617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'real\ part\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '},\ \textcolor{stringliteral}{'imaginary\ part\ \ \ \ \ \ \ \ \ \ '},\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01618}01618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'relative\ precision\ \ \ \ \ \ '}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01619}01619\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ trim(temp\_output\_str)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01620}01620\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01621}01621\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01622}01622\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01623}01623\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ initialize\ helper\ variables}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01624}01624\ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_max(\doxymbox{\hyperlink{namespacenum__vars_a3a1f41c66c3d91fc749bcffd177b0662}{n\_procs}}))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01625}01625\ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_max\_loc(2))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01626}01626\ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_loc(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},loc\_n\_r))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01610}01610\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ case\ default}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01611}01611\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_msg\ =\ \textcolor{stringliteral}{'No\ equilibrium\ style\ associated\ with\ '}//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01612}01612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(\doxymbox{\hyperlink{namespacenum__vars_a7d8763402037dbb80db19e2534ddf595}{eq\_style}}))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01613}01613\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ierr\ =\ 1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01614}01614\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(err\_msg)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01615}01615\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ select}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01616}01616\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01617}01617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \textcolor{stringliteral}{'\#\ Eigenvalues'}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01618}01618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01619}01619\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01620}01620\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(temp\_output\_str,format\_head)\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01621}01621\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\#\ \ I\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '},\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01622}01622\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'real\ part\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '},\ \textcolor{stringliteral}{'imaginary\ part\ \ \ \ \ \ \ \ \ \ '},\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01623}01623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'relative\ precision\ \ \ \ \ \ '}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01624}01624\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ trim(temp\_output\_str)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01625}01625\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01626}01626\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ if}}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01627}01627\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01628}01628\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ start\ id}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01629}01629\ \ \ \ \ \ \ \ \ id\ =\ 1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01630}01630\ \ \ \ \ \ \ \ \ id\_tot\ =\ 1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01631}01631\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01632}01632\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ store\ them}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01633}01633\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}\ \textcolor{keywordflow}{while}\ (id.le.max\_n\_ev)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01634}01634\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecplacearray(sol\_vec,sol\_vec\_loc,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ place\ array\ local\ sol\_vec\ in\ solution\ vec}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01635}01635\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ place\ array'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01636}01636\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epsgeteigenpair(solver,id\_tot-\/1,sol\%val(id),petsc\_null\_scalar,\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01637}01637\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&sol\_vec,petsc\_null\_vec,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ get\ solution\ EV\ vector\ and\ value\ (starts\ at\ index\ 0)}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01638}01638\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'EPSGetEigenpair\ failed'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01639}01639\ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,id)\ =\ sol\_vec\_loc(:,1:\textcolor{keyword}{size}(sol\%vec,2))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01640}01640\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epscomputeerror(solver,id\_tot-\/1,eps\_error\_relative,error,ierr)\ \textcolor{comment}{!\ get\ error\ (starts\ at\ index\ 0)\ (petsc\ 3.6.1)}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01641}01641\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!call\ EPSComputeRelativeError(solver,id\_tot-\/1,error,ierr)\ \ \ \ \ \ \ \ \ \ \ \ !\ get\ error\ (starts\ at\ index\ 0)\ (petsc\ 3.5.3)}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01642}01642\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'EPSComputeError\ failed'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01643}01643\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01644}01644\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ local\ solution\ val}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01645}01645\ \ \ \ \ \ \ \ \ \ \ \ \ sol\_val\_loc\ =\ sol\%val(id)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01646}01646\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01647}01647\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ tests}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01648}01648\ \ \ \ \ \ \ \ \ \ \ \ \ tol\_complex\ =\ 10*\doxymbox{\hyperlink{namespacenum__vars_acbfccf15a8af9fce37f9cb3f2c85be76}{tol\_slepc}}(\doxymbox{\hyperlink{namespacerich__vars_a1b7734ba9ce6cc153b22387e638093c0}{rich\_lvl}})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01649}01649\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (abs(ip(sol\%val(id))/rp(sol\%val(id))).gt.tol\_complex)\ \textcolor{keywordflow}{then}\ \ \ \ \ \ \ \textcolor{comment}{!\ test\ for\ unphysical\ complex\ solution}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01650}01650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{'\#\ WARNING:\ Unphysical\ complex\ Eigenvalue!'}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01651}01651\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\_err(1)\ =\ n\_err(1)+1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01652}01652\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }remove\_ev(id,max\_n\_ev)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01653}01653\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (abs(rp(sol\%val(id)-\/\doxymbox{\hyperlink{namespacenum__vars_a4efc3cca2482236a18b8927bca8361c2}{ev\_bc}})/\doxymbox{\hyperlink{namespacenum__vars_a4efc3cca2482236a18b8927bca8361c2}{ev\_bc}}).lt.tol\_ev\_bc)\ \textcolor{keywordflow}{then}\ \ \ \ \ \ \ \ \textcolor{comment}{!\ test\ for\ artificial\ EV\ due\ to\ BC}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01654}01654\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{'\#\ WARNING:\ Eigenvalue\ probably\ due\ to\ BC'}\textcolor{stringliteral}{'s\ \&}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01655}01655\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&(artifically\ set\ to\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_ac778d706b2e021672618939ab58fdd32}{r2strt}}(\doxymbox{\hyperlink{namespacenum__vars_a4efc3cca2482236a18b8927bca8361c2}{ev\_bc}}))//\textcolor{stringliteral}{')'}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01656}01656\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\_err(2)\ =\ n\_err(2)+1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01628}01628\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ initialize\ helper\ variables}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01629}01629\ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_max(\doxymbox{\hyperlink{namespacenum__vars_a3a1f41c66c3d91fc749bcffd177b0662}{n\_procs}}))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01630}01630\ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_max\_loc(2))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01631}01631\ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_loc(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},loc\_n\_r))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01632}01632\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01633}01633\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ start\ id}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01634}01634\ \ \ \ \ \ \ \ \ id\ =\ 1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01635}01635\ \ \ \ \ \ \ \ \ id\_tot\ =\ 1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01636}01636\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01637}01637\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ store\ them}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01638}01638\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}\ \textcolor{keywordflow}{while}\ (id.le.max\_n\_ev)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01639}01639\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecplacearray(sol\_vec,sol\_vec\_loc,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ place\ array\ local\ sol\_vec\ in\ solution\ vec}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01640}01640\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ place\ array'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01641}01641\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epsgeteigenpair(solver,id\_tot-\/1,sol\%val(id),petsc\_null\_scalar,\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01642}01642\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&sol\_vec,petsc\_null\_vec,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ get\ solution\ EV\ vector\ and\ value\ (starts\ at\ index\ 0)}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01643}01643\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'EPSGetEigenpair\ failed'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01644}01644\ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,id)\ =\ sol\_vec\_loc(:,1:\textcolor{keyword}{size}(sol\%vec,2))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01645}01645\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epscomputeerror(solver,id\_tot-\/1,eps\_error\_relative,error,ierr)\ \textcolor{comment}{!\ get\ error\ (starts\ at\ index\ 0)\ (petsc\ 3.6.1)}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01646}01646\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!call\ EPSComputeRelativeError(solver,id\_tot-\/1,error,ierr)\ \ \ \ \ \ \ \ \ \ \ \ !\ get\ error\ (starts\ at\ index\ 0)\ (petsc\ 3.5.3)}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01647}01647\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'EPSComputeError\ failed'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01648}01648\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01649}01649\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ local\ solution\ val}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01650}01650\ \ \ \ \ \ \ \ \ \ \ \ \ sol\_val\_loc\ =\ sol\%val(id)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01651}01651\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01652}01652\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ tests}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01653}01653\ \ \ \ \ \ \ \ \ \ \ \ \ tol\_complex\ =\ 10*\doxymbox{\hyperlink{namespacenum__vars_acbfccf15a8af9fce37f9cb3f2c85be76}{tol\_slepc}}(\doxymbox{\hyperlink{namespacerich__vars_a1b7734ba9ce6cc153b22387e638093c0}{rich\_lvl}})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01654}01654\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (abs(ip(sol\%val(id))/rp(sol\%val(id))).gt.tol\_complex)\ \textcolor{keywordflow}{then}\ \ \ \ \ \ \ \textcolor{comment}{!\ test\ for\ unphysical\ complex\ solution}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01655}01655\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{'\#\ WARNING:\ Unphysical\ complex\ Eigenvalue!'}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01656}01656\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\_err(1)\ =\ n\_err(1)+1}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01657}01657\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }remove\_ev(id,max\_n\_ev)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01658}01658\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (abs(sol\%val(id)).gt.infinity)\ \textcolor{keywordflow}{then}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ test\ for\ infinity}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01659}01659\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{'\#\ WARNING:\ The\ next\ Eigenvalues\ are\ larger\ \&}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01660}01660\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&than\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_ac778d706b2e021672618939ab58fdd32}{r2strt}}(infinity))//\textcolor{stringliteral}{'\ and\ are\ discarded'}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01661}01661\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\_err(3)\ =\ 1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01662}01662\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }remove\_ev(id,max\_n\_ev,remove\_next=.true.)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01663}01663\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{exit}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01664}01664\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01665}01665\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01666}01666\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_ab47aa91445feaedb05ac9d1a584664fe}{rank}}.eq.0)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01667}01667\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ output\ EV\ to\ file}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01668}01668\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ev\_err\_str.ne.\textcolor{stringliteral}{''})\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01669}01669\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(temp\_output\_str,format\_val)\ \textcolor{stringliteral}{'\#'},\ id,rp(sol\_val\_loc),\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01670}01670\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ip(sol\_val\_loc),error\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ if\ error,\ comment\ the\ next\ line}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01671}01671\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01672}01672\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(temp\_output\_str,format\_val)\ \textcolor{stringliteral}{''},\ id,rp(sol\_val\_loc),\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01673}01673\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ip(sol\_val\_loc),error}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01674}01674\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01675}01675\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01676}01676\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(temp\_output\_str)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01677}01677\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01678}01678\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01679}01679\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ if\ error,\ print\ explanation}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01680}01680\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ev\_err\_str.ne.\textcolor{stringliteral}{''})\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01681}01681\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01682}01682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(ev\_err\_str)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01683}01683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01684}01684\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01685}01685\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01686}01686\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01687}01687\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ normalize\ Eigenvectors\ to\ make\ output\ more\ easily\ comparable}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01688}01688\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ev\_err\_str.eq.\textcolor{stringliteral}{''})\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01689}01689\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ find\ local\ maximum}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01690}01690\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_vec\_max\_loc\ =\ maxloc(abs(sol\%vec(:,:,id)))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01691}01691\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ierr\ =\ \doxymbox{\hyperlink{interfacempi__utilities_1_1get__ser__var}{get\_ser\_var}}(\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01692}01692\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&[sol\%vec(sol\_vec\_max\_loc(1),sol\_vec\_max\_loc(2),id)],\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01693}01693\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&sol\_vec\_max,scatter=.true.)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01694}01694\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{''})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01695}01695\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ find\ global\ maximum}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01696}01696\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_vec\_max\_loc(1)\ =\ maxloc(abs(sol\_vec\_max),1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01697}01697\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,id)\ =\ sol\%vec(:,:,id)\ /\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01698}01698\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&sol\_vec\_max(sol\_vec\_max\_loc(1))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01699}01699\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01700}01700\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epsgeterrorestimate(solver,id\_tot-\/1,error\_est,ierr)\ \ \ \ \ \ \ \ \textcolor{comment}{!\ get\ error\ estimate}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01701}01701\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'EPSGetErrorEstimate\ failed'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01702}01702\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ user\ message}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01703}01703\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'Checking\ whether\ A\ x\ -\/\ omega\string^2\ B\ x\ =\ 0\ for\ EV\ '}//\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01704}01704\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(id))//\textcolor{stringliteral}{':\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(sol\%val(id))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01705}01705\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01706}01706\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01707}01707\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ error\ matrix\ A\ -\/\ omega\string^2\ B}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01708}01708\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matduplicate(a,mat\_share\_nonzero\_pattern,err\_mat,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01709}01709\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_msg\ =\ \textcolor{stringliteral}{'failed\ to\ duplicate\ mat\ into\ err\_mat'}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01710}01710\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(err\_msg)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01711}01711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matcopy(a,err\_mat,same\_nonzero\_pattern,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ err\_mat\ has\ same\ structure\ as\ A}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01712}01712\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ copy\ mat\ into\ mat\_loc'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01713}01713\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }mataxpy(err\_mat,-\/sol\%val(id),b,different\_nonzero\_pattern,\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01714}01714\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ for\ some\ reason,\ SAME\_NONZERO\_PATTERN\ does\ not\ work}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01715}01715\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ perform\ AXPY'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01716}01716\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01717}01717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ error\ vector}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01718}01718\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecduplicate(sol\_vec,err\_vec,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01719}01719\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ duplicate\ vector'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01720}01720\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01721}01721\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ calculate\ Ax-\/lambdaBx}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01722}01722\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matmult(err\_mat,sol\_vec,err\_vec,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01723}01723\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ multiply'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01724}01724\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01725}01725\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ multiply\ with\ X*\ and\ give\ output}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01726}01726\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdot(err\_vec,sol\_vec,err\_val,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01727}01727\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ do\ dot\ product'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01728}01728\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'X*(A-\/omega\string^2B)X\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(err\_val)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01658}01658\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (abs(rp(sol\%val(id)-\/\doxymbox{\hyperlink{namespacenum__vars_a4efc3cca2482236a18b8927bca8361c2}{ev\_bc}})/\doxymbox{\hyperlink{namespacenum__vars_a4efc3cca2482236a18b8927bca8361c2}{ev\_bc}}).lt.tol\_ev\_bc)\ \textcolor{keywordflow}{then}\ \ \ \ \ \ \ \ \textcolor{comment}{!\ test\ for\ artificial\ EV\ due\ to\ BC}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01659}01659\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{'\#\ WARNING:\ Eigenvalue\ probably\ due\ to\ BC'}\textcolor{stringliteral}{'s\ \&}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01660}01660\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&(artifically\ set\ to\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_ac778d706b2e021672618939ab58fdd32}{r2strt}}(\doxymbox{\hyperlink{namespacenum__vars_a4efc3cca2482236a18b8927bca8361c2}{ev\_bc}}))//\textcolor{stringliteral}{')'}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01661}01661\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\_err(2)\ =\ n\_err(2)+1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01662}01662\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }remove\_ev(id,max\_n\_ev)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01663}01663\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (abs(sol\%val(id)).gt.infinity)\ \textcolor{keywordflow}{then}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ test\ for\ infinity}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01664}01664\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{'\#\ WARNING:\ The\ next\ Eigenvalues\ are\ larger\ \&}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01665}01665\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&than\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_ac778d706b2e021672618939ab58fdd32}{r2strt}}(infinity))//\textcolor{stringliteral}{'\ and\ are\ discarded'}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01666}01666\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\_err(3)\ =\ 1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01667}01667\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }remove\_ev(id,max\_n\_ev,remove\_next=.true.)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01668}01668\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{exit}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01669}01669\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01670}01670\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01671}01671\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_ab47aa91445feaedb05ac9d1a584664fe}{rank}}.eq.0)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01672}01672\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ output\ EV\ to\ file}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01673}01673\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ev\_err\_str.ne.\textcolor{stringliteral}{''})\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01674}01674\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(temp\_output\_str,format\_val)\ \textcolor{stringliteral}{'\#'},\ id,rp(sol\_val\_loc),\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01675}01675\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ip(sol\_val\_loc),error\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ if\ error,\ comment\ the\ next\ line}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01676}01676\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01677}01677\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(temp\_output\_str,format\_val)\ \textcolor{stringliteral}{''},\ id,rp(sol\_val\_loc),\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01678}01678\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ip(sol\_val\_loc),error}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01679}01679\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01680}01680\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01681}01681\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(temp\_output\_str)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01682}01682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01683}01683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01684}01684\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ if\ error,\ print\ explanation}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01685}01685\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ev\_err\_str.ne.\textcolor{stringliteral}{''})\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01686}01686\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{write}(unit=\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}},fmt=\textcolor{stringliteral}{'(A)'},iostat=ierr)\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01687}01687\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(ev\_err\_str)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01688}01688\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ write'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01689}01689\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01690}01690\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01691}01691\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01692}01692\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ normalize\ Eigenvectors\ to\ make\ output\ more\ easily\ comparable}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01693}01693\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ev\_err\_str.eq.\textcolor{stringliteral}{''})\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01694}01694\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ find\ local\ maximum}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01695}01695\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_vec\_max\_loc\ =\ maxloc(abs(sol\%vec(:,:,id)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01696}01696\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ierr\ =\ \doxymbox{\hyperlink{interfacempi__utilities_1_1get__ser__var}{get\_ser\_var}}(\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01697}01697\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&[sol\%vec(sol\_vec\_max\_loc(1),sol\_vec\_max\_loc(2),id)],\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01698}01698\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&sol\_vec\_max,scatter=.true.)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01699}01699\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{''})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01700}01700\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ find\ global\ maximum}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01701}01701\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_vec\_max\_loc(1)\ =\ maxloc(abs(sol\_vec\_max),1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01702}01702\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,id)\ =\ sol\%vec(:,:,id)\ /\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01703}01703\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&sol\_vec\_max(sol\_vec\_max\_loc(1))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01704}01704\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01705}01705\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epsgeterrorestimate(solver,id\_tot-\/1,error\_est,ierr)\ \ \ \ \ \ \ \ \textcolor{comment}{!\ get\ error\ estimate}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01706}01706\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'EPSGetErrorEstimate\ failed'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01707}01707\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ user\ message}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01708}01708\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'Checking\ whether\ A\ x\ -\/\ omega\string^2\ B\ x\ =\ 0\ for\ EV\ '}//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01709}01709\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(id))//\textcolor{stringliteral}{':\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(sol\%val(id))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01710}01710\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01711}01711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01712}01712\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ error\ matrix\ A\ -\/\ omega\string^2\ B}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01713}01713\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matduplicate(a,mat\_share\_nonzero\_pattern,err\_mat,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01714}01714\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_msg\ =\ \textcolor{stringliteral}{'failed\ to\ duplicate\ mat\ into\ err\_mat'}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01715}01715\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(err\_msg)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01716}01716\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matcopy(a,err\_mat,same\_nonzero\_pattern,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ err\_mat\ has\ same\ structure\ as\ A}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01717}01717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ copy\ mat\ into\ mat\_loc'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01718}01718\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }mataxpy(err\_mat,-\/sol\%val(id),b,different\_nonzero\_pattern,\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01719}01719\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ for\ some\ reason,\ SAME\_NONZERO\_PATTERN\ does\ not\ work}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01720}01720\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ perform\ AXPY'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01721}01721\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01722}01722\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ error\ vector}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01723}01723\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecduplicate(sol\_vec,err\_vec,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01724}01724\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ duplicate\ vector'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01725}01725\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01726}01726\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ calculate\ Ax-\/lambdaBx}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01727}01727\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matmult(err\_mat,sol\_vec,err\_vec,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01728}01728\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ multiply'})}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01729}01729\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01730}01730\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ calculate\ absolute\ norm}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01731}01731\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecnorm(err\_vec,norm\_2,err\_norm,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01732}01732\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ calculate\ norm'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01733}01733\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01734}01734\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ get\ relative\ norm}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01735}01735\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_norm\ =\ err\_norm/abs(sol\%val(id))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01736}01736\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01737}01737\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ visualize\ solution\ and\ error}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01738}01738\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'error:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a92ac6c0af1979df094de1caddd28ade0}{r2str}}(err\_norm))//\textcolor{stringliteral}{',\ given:\ '}//\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01739}01739\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(\doxymbox{\hyperlink{namespacestr__utilities_a92ac6c0af1979df094de1caddd28ade0}{r2str}}(error))//\textcolor{stringliteral}{',\ estimate:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a92ac6c0af1979df094de1caddd28ade0}{r2str}}(error\_est)))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01740}01740\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!!call\ VecView(err\_vec,PETSC\_VIEWER\_STDOUT\_WORLD,ierr)}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01741}01741\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!!CHCKERR('Cannot\ view\ vector')}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01742}01742\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01743}01743\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ Energy\ vector}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01744}01744\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecduplicate(sol\_vec,e\_vec(1),ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01745}01745\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ duplicate\ vector'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01746}01746\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecduplicate(sol\_vec,e\_vec(2),ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01747}01747\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ duplicate\ vector'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01748}01748\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01749}01749\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ calculate\ Ax\ and\ Bx}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01750}01750\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matmult(a,sol\_vec,e\_vec(1),ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01751}01751\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ multiply'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01752}01752\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matmult(b,sol\_vec,e\_vec(2),ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01753}01753\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ multiply'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01754}01754\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01755}01755\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ multiply\ with\ X*\ and\ give\ output}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01756}01756\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdot(e\_vec(1),sol\_vec,e\_val(1),ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01757}01757\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ do\ dot\ product'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01758}01758\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdot(e\_vec(2),sol\_vec,e\_val(2),ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01759}01759\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ do\ dot\ product'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01760}01760\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'E\_pot\ =\ X*AX\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(1))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01761}01761\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01762}01762\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ with\ a\ free\ boundary,\ split\ E\_pot\ into\ plasma\ and\ vacuum\ part}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01763}01763\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_aabda06d22d0bad62383df3a0d977a82c}{bc\_style}}(2).eq.2)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01764}01764\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ X\_edge*\ vac\%res\ X\_edge,\ by\ the\ process\ with\ the\ edge\ point}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01765}01765\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ e\_vac\ =\ 0.\_dp}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01766}01766\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (grid\_sol\_trim\%i\_max.eq.n\_r\ .and.\ \textcolor{keyword}{allocated}(vac\%res))\ \&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01767}01767\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&e\_vac\ =\ dot\_product(sol\_vec\_loc(:,loc\_n\_r),\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01768}01768\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&matmul(vac\%res,sol\_vec\_loc(:,loc\_n\_r)))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01769}01769\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ierr\ =\ \doxymbox{\hyperlink{interfacempi__utilities_1_1get__ser__var}{get\_ser\_var}}([e\_vac],e\_vac\_tot,scatter=.true.)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01770}01770\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{''})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01771}01771\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ e\_vac\ =\ sum(e\_vac\_tot)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01772}01772\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(e\_vac\_tot)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01773}01773\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01774}01774\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01775}01775\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'plasma\ part\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(1)-\/e\_vac)))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01776}01776\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'vacuum\ part\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_vac)))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01777}01777\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01778}01778\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01779}01779\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01780}01780\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'E\_kin\ =\ X*BX\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(2))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01781}01781\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'X*AX/X*BX\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(1)/e\_val(2))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01782}01782\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'omega\string^2\ \ \ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(sol\%val(id))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01783}01783\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01784}01784\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ if\ stable\ EV,\ give\ warning}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01785}01785\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rp(sol\%val(id)).gt.0.\_dp)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01786}01786\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'The\ eigenvalue\ is\ positive,\ so\ the\ mode\ could\ \&}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01787}01787\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&be\ stable.'},warning=.true.)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01788}01788\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01789}01789\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'But\ this\ could\ also\ be\ due\ to\ value\ of\ "{}ncv"{}\ \&}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01790}01790\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&that\ is\ too\ low.'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01791}01791\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'Have\ a\ look\ at\ the\ POST\ output\ and/or\ try\ \&}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01792}01792\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&increasing\ "{}ncv"{}.'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01793}01793\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01794}01794\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01795}01795\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01796}01796\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ increment\ counter}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01797}01797\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ id\ =\ id\ +\ 1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01798}01798\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01799}01799\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01730}01730\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ multiply\ with\ X*\ and\ give\ output}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01731}01731\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdot(err\_vec,sol\_vec,err\_val,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01732}01732\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ do\ dot\ product'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01733}01733\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'X*(A-\/omega\string^2B)X\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(err\_val)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01734}01734\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01735}01735\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ calculate\ absolute\ norm}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01736}01736\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecnorm(err\_vec,norm\_2,err\_norm,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01737}01737\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ calculate\ norm'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01738}01738\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01739}01739\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ get\ relative\ norm}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01740}01740\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_norm\ =\ err\_norm/abs(sol\%val(id))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01741}01741\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01742}01742\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ visualize\ solution\ and\ error}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01743}01743\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'error:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a92ac6c0af1979df094de1caddd28ade0}{r2str}}(err\_norm))//\textcolor{stringliteral}{',\ given:\ '}//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01744}01744\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(\doxymbox{\hyperlink{namespacestr__utilities_a92ac6c0af1979df094de1caddd28ade0}{r2str}}(error))//\textcolor{stringliteral}{',\ estimate:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a92ac6c0af1979df094de1caddd28ade0}{r2str}}(error\_est)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01745}01745\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!!call\ VecView(err\_vec,PETSC\_VIEWER\_STDOUT\_WORLD,ierr)}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01746}01746\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!!CHCKERR('Cannot\ view\ vector')}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01747}01747\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01748}01748\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ Energy\ vector}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01749}01749\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecduplicate(sol\_vec,e\_vec(1),ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01750}01750\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ duplicate\ vector'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01751}01751\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecduplicate(sol\_vec,e\_vec(2),ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01752}01752\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ duplicate\ vector'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01753}01753\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01754}01754\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ calculate\ Ax\ and\ Bx}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01755}01755\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matmult(a,sol\_vec,e\_vec(1),ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01756}01756\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ multiply'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01757}01757\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matmult(b,sol\_vec,e\_vec(2),ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01758}01758\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ multiply'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01759}01759\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01760}01760\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ multiply\ with\ X*\ and\ give\ output}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01761}01761\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdot(e\_vec(1),sol\_vec,e\_val(1),ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01762}01762\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ do\ dot\ product'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01763}01763\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdot(e\_vec(2),sol\_vec,e\_val(2),ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01764}01764\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ do\ dot\ product'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01765}01765\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'E\_pot\ =\ X*AX\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(1))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01766}01766\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01767}01767\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ with\ a\ free\ boundary,\ split\ E\_pot\ into\ plasma\ and\ vacuum\ part}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01768}01768\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_aabda06d22d0bad62383df3a0d977a82c}{bc\_style}}(2).eq.2)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01769}01769\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ X\_edge*\ vac\%res\ X\_edge,\ by\ the\ process\ with\ the\ edge\ point}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01770}01770\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ e\_vac\ =\ 0.\_dp}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01771}01771\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (grid\_sol\_trim\%i\_max.eq.n\_r\ .and.\ \textcolor{keyword}{allocated}(vac\%res))\ \&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01772}01772\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&e\_vac\ =\ dot\_product(sol\_vec\_loc(:,loc\_n\_r),\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01773}01773\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&matmul(vac\%res,sol\_vec\_loc(:,loc\_n\_r)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01774}01774\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ierr\ =\ \doxymbox{\hyperlink{interfacempi__utilities_1_1get__ser__var}{get\_ser\_var}}([e\_vac],e\_vac\_tot,scatter=.true.)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01775}01775\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{''})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01776}01776\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ e\_vac\ =\ sum(e\_vac\_tot)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01777}01777\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(e\_vac\_tot)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01778}01778\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01779}01779\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01780}01780\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'plasma\ part\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(1)-\/e\_vac)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01781}01781\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'vacuum\ part\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_vac)))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01782}01782\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01783}01783\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01784}01784\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01785}01785\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'E\_kin\ =\ X*BX\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(2))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01786}01786\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'X*AX/X*BX\ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(e\_val(1)/e\_val(2))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01787}01787\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'omega\string^2\ \ \ =\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a308e943e5e244e3e0f852f2ecb3e3183}{c2str}}(sol\%val(id))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01788}01788\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01789}01789\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ if\ stable\ EV,\ give\ warning}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01790}01790\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rp(sol\%val(id)).gt.0.\_dp)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01791}01791\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'The\ eigenvalue\ is\ positive,\ so\ the\ mode\ could\ \&}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01792}01792\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&be\ stable.'},warning=.true.)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01793}01793\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01794}01794\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'But\ this\ could\ also\ be\ due\ to\ value\ of\ "{}ncv"{}\ \&}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01795}01795\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&that\ is\ too\ low.'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01796}01796\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'Have\ a\ look\ at\ the\ POST\ output\ and/or\ try\ \&}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01797}01797\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&increasing\ "{}ncv"{}.'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01798}01798\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01799}01799\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01800}01800\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01801}01801\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ clean\ up}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01802}01802\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdestroy(err\_vec,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ error\ vector}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01803}01803\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ err\_vec'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01804}01804\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matdestroy(err\_mat,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ error\ matrix}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01805}01805\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ err\_mat'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01806}01806\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}\ jd\ =\ 1,\textcolor{keyword}{size}(e\_vec)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01807}01807\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdestroy(e\_vec(jd),ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ energy\ vector}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01808}01808\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_msg\ =\ \textcolor{stringliteral}{'Failed\ to\ destroy\ E\_vec\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(jd))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01809}01809\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(err\_msg)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01810}01810\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ do}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01811}01811\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01812}01812\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ reinitialize\ error\ string\ if\ error}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01813}01813\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{''}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01814}01814\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01815}01815\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01816}01816\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ reset\ vector}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01817}01817\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecresetarray(sol\_vec,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01818}01818\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ reset\ array'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01819}01819\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01820}01820\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ increment\ total\ id}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01821}01821\ \ \ \ \ \ \ \ \ \ \ \ \ id\_tot\ =\ id\_tot+1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01822}01822\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ do}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01823}01823\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01824}01824\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ deallocate\ helper\ variables}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01825}01825\ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\_vec\_max\_loc)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01826}01826\ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\_vec\_max)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01827}01827\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01828}01828\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ close\ output\ file\ if\ master}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01829}01829\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_ab47aa91445feaedb05ac9d1a584664fe}{rank}}.eq.0)\ \textcolor{keyword}{close}(\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01830}01830\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01831}01831\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ user\ output}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01832}01832\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_ab47aa91445feaedb05ac9d1a584664fe}{rank}}.eq.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(max\_n\_ev))//\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01833}01833\ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\ Eigenvalues\ were\ written\ in\ the\ file\ "{}'}//\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01834}01834\ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(full\_output\_name)//\textcolor{stringliteral}{'"{}'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01835}01835\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sum(n\_err).ne.0)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01836}01836\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'there\ were\ some\ Eigenvalues\ that\ were\ removed:'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01837}01837\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01838}01838\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01839}01839\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_err(1).gt.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(n\_err(1)))//\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01840}01840\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\ unphysical\ complex\ Eigenvalues'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01841}01841\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_err(2).gt.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(n\_err(2)))//\&}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01842}01842\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\ Eigenvalues\ due\ to\ the\ boundary\ conditions'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01843}01843\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_err(3).gt.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'The\ final\ Eigenvalues\ became\ \&}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01844}01844\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&infinite'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01845}01845\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01846}01846\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01847}01847\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_adc6255c76bb27f763817adc8e2d80658}{retain\_all\_sol}})\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01848}01848\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'(But\ this\ was\ overriden\ using\ "{}retain\_all\_sol"{})'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01849}01849\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01850}01850\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'(Override\ this\ behavior\ using\ "{}retain\_all\_sol"{})'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01851}01851\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01852}01852\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01853}01853\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01854}01854\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (max\_n\_ev.gt.0)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01855}01855\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'basic\ statistics:'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01856}01856\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01857}01857\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01858}01858\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'min:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(sol\%val(1))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01859}01859\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'max:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(sol\%val(max\_n\_ev))))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01860}01860\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01861}01861\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01862}01862\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01863}01863\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01864}01864\ \ \ \ \ \ \ \ \ \textcolor{comment}{!!call\ EPSErrorView(solver,EPS\_ERROR\_RELATIVE,PETSC\_NULL\_VIEWER,ierr)}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01865}01865\ \ \ \ \ \ \ \ \ \textcolor{comment}{!!CHCKERR('Failed\ to\ print\ solution')}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01866}01866\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01867}01867\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdestroy(sol\_vec,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ solution\ vector}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01868}01868\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ sol\_vec'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01869}01869\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01870}01870\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01801}01801\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ increment\ counter}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01802}01802\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ id\ =\ id\ +\ 1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01803}01803\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01804}01804\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01805}01805\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01806}01806\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ clean\ up}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01807}01807\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdestroy(err\_vec,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ error\ vector}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01808}01808\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ err\_vec'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01809}01809\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matdestroy(err\_mat,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ error\ matrix}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01810}01810\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ err\_mat'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01811}01811\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}\ jd\ =\ 1,\textcolor{keyword}{size}(e\_vec)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01812}01812\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdestroy(e\_vec(jd),ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ energy\ vector}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01813}01813\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ err\_msg\ =\ \textcolor{stringliteral}{'Failed\ to\ destroy\ E\_vec\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(jd))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01814}01814\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(err\_msg)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01815}01815\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ do}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01816}01816\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01817}01817\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ reinitialize\ error\ string\ if\ error}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01818}01818\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ev\_err\_str\ =\ \textcolor{stringliteral}{''}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01819}01819\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01820}01820\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01821}01821\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ reset\ vector}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01822}01822\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecresetarray(sol\_vec,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01823}01823\ \ \ \ \ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ reset\ array'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01824}01824\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01825}01825\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ increment\ total\ id}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01826}01826\ \ \ \ \ \ \ \ \ \ \ \ \ id\_tot\ =\ id\_tot+1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01827}01827\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ do}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01828}01828\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01829}01829\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ deallocate\ helper\ variables}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01830}01830\ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\_vec\_max\_loc)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01831}01831\ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\_vec\_max)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01832}01832\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01833}01833\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ close\ output\ file\ if\ master}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01834}01834\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_ab47aa91445feaedb05ac9d1a584664fe}{rank}}.eq.0)\ \textcolor{keyword}{close}(\doxymbox{\hyperlink{namespacenum__vars_a98774008e1bfbed335a89f813c7dcbde}{output\_ev\_i}})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01835}01835\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01836}01836\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ user\ output}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01837}01837\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_ab47aa91445feaedb05ac9d1a584664fe}{rank}}.eq.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(max\_n\_ev))//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01838}01838\ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\ Eigenvalues\ were\ written\ in\ the\ file\ "{}'}//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01839}01839\ \ \ \ \ \ \ \ \ \ \ \ \ \&trim(full\_output\_name)//\textcolor{stringliteral}{'"{}'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01840}01840\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sum(n\_err).ne.0)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01841}01841\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'there\ were\ some\ Eigenvalues\ that\ were\ removed:'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01842}01842\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01843}01843\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01844}01844\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_err(1).gt.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(n\_err(1)))//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01845}01845\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\ unphysical\ complex\ Eigenvalues'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01846}01846\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_err(2).gt.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(trim(\doxymbox{\hyperlink{namespacestr__utilities_a0b97e51770725a3e98ed393d26681414}{i2str}}(n\_err(2)))//\&}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01847}01847\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{stringliteral}{'\ Eigenvalues\ due\ to\ the\ boundary\ conditions'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01848}01848\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (n\_err(3).gt.0)\ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'The\ final\ Eigenvalues\ became\ \&}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01849}01849\ \textcolor{stringliteral}{}\textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&infinite'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01850}01850\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01851}01851\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01852}01852\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_adc6255c76bb27f763817adc8e2d80658}{retain\_all\_sol}})\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01853}01853\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'(But\ this\ was\ overriden\ using\ "{}retain\_all\_sol"{})'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01854}01854\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01855}01855\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'(Override\ this\ behavior\ using\ "{}retain\_all\_sol"{})'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01856}01856\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01857}01857\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01858}01858\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01859}01859\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (max\_n\_ev.gt.0)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01860}01860\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'basic\ statistics:'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01861}01861\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01862}01862\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01863}01863\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'min:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(sol\%val(1))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01864}01864\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_aa4a8d01563e92558e8a0875b075ec54c}{writo}}(\textcolor{stringliteral}{'max:\ '}//trim(\doxymbox{\hyperlink{namespacestr__utilities_abca28d6272d447dc1c0c100624c6ed75}{c2strt}}(sol\%val(max\_n\_ev))))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01865}01865\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01866}01866\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01867}01867\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01868}01868\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01869}01869\ \ \ \ \ \ \ \ \ \textcolor{comment}{!!call\ EPSErrorView(solver,EPS\_ERROR\_RELATIVE,PETSC\_NULL\_VIEWER,ierr)}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01870}01870\ \ \ \ \ \ \ \ \ \textcolor{comment}{!!CHCKERR('Failed\ to\ print\ solution')}}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01871}01871\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01872}01872\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ clean\ up}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01873}01873\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }grid\_sol\_trim\%dealloc()}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01874}01874\ \ \ \ \ \textcolor{keyword}{contains}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01875}01875\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ Removes\ id'th\ \ Eigenvalue\ and\ \ -\/vector.\ Optionally,\ all\ \ the\ following}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01876}01876\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ can\ be\ removed\ as\ well.}\textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01877}01877\ \textcolor{comment}{\ \ \ \ \ \ \ \ !>\ \(\backslash\)private}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01878}01878\ \ \ \ \ \ \ \ \ \textcolor{keyword}{subroutine\ }remove\_ev(id,max\_id,remove\_next)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01879}01879\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ input\ /\ output}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01880}01880\ \ \ \ \ \ \ \ \ \ \ \ \ petscint,\ \textcolor{keywordtype}{intent(inout)}\ ::\ id\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ id\ of\ faulty\ values}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01881}01881\ \ \ \ \ \ \ \ \ \ \ \ \ petscint,\ \textcolor{keywordtype}{intent(inout)}\ ::\ max\_id\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ maximum\ id}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01882}01882\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{logical},\ \textcolor{keywordtype}{intent(in)},\ \textcolor{keywordtype}{optional}\ ::\ remove\_next\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ whether\ all\ next\ values\ have\ to\ be\ removed\ as\ well}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01883}01883\ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01884}01884\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ variables}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01885}01885\ \ \ \ \ \ \ \ \ \ \ \ \ petscscalar,\ \textcolor{keywordtype}{allocatable}\ ::\ sol\_val\_loc(:)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ copy\ of\ sol\_val}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01886}01886\ \ \ \ \ \ \ \ \ \ \ \ \ petscscalar,\ \textcolor{keywordtype}{allocatable}\ ::\ sol\_vec\_loc(:,:,:)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ copy\ of\ sol\_vec}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01887}01887\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{logical}\ ::\ remove\_next\_loc\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ copy\ of\ remove\_next}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01872}01872\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }vecdestroy(sol\_vec,ierr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ solution\ vector}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01873}01873\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ sol\_vec'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01874}01874\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01875}01875\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01876}01876\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01877}01877\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ clean\ up}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01878}01878\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }grid\_sol\_trim\%dealloc()}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01879}01879\ \ \ \ \ \textcolor{keyword}{contains}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01880}01880\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ Removes\ id'th\ \ Eigenvalue\ and\ \ -\/vector.\ Optionally,\ all\ \ the\ following}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01881}01881\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ can\ be\ removed\ as\ well.}\textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01882}01882\ \textcolor{comment}{\ \ \ \ \ \ \ \ !>\ \(\backslash\)private}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01883}01883\ \ \ \ \ \ \ \ \ \textcolor{keyword}{subroutine\ }remove\_ev(id,max\_id,remove\_next)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01884}01884\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ input\ /\ output}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01885}01885\ \ \ \ \ \ \ \ \ \ \ \ \ petscint,\ \textcolor{keywordtype}{intent(inout)}\ ::\ id\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ id\ of\ faulty\ values}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01886}01886\ \ \ \ \ \ \ \ \ \ \ \ \ petscint,\ \textcolor{keywordtype}{intent(inout)}\ ::\ max\_id\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ maximum\ id}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01887}01887\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{logical},\ \textcolor{keywordtype}{intent(in)},\ \textcolor{keywordtype}{optional}\ ::\ remove\_next\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ whether\ all\ next\ values\ have\ to\ be\ removed\ as\ well}}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01888}01888\ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01889}01889\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ only\ remove\ if\ faulty\ solutions\ are\ not\ optionally\ retained}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01890}01890\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_adc6255c76bb27f763817adc8e2d80658}{retain\_all\_sol}})\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01891}01891\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ id\ =\ id+1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ increment\ the\ solution}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01892}01892\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01893}01893\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ local\ remove\_next}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01894}01894\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ remove\_next\_loc\ =\ .false.}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01895}01895\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{present}(remove\_next))\ remove\_next\_loc\ =\ remove\_next}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01896}01896\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01897}01897\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ save\ old\ arrays}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01898}01898\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_val\_loc(max\_id))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01899}01899\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_loc(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},grid\_sol\_trim\%loc\_n\_r,max\_id))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01900}01900\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_val\_loc\ =\ sol\%val}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01901}01901\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_vec\_loc\ =\ sol\%vec}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01902}01902\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01903}01903\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ reallocate\ arrays}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01904}01904\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\%val,sol\%vec)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01905}01905\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (remove\_next\_loc)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01906}01906\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%val(id-\/1))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01907}01907\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%vec(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},grid\_sol\_trim\%loc\_n\_r,id-\/1))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01908}01908\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01909}01909\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%val(max\_id-\/1))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01910}01910\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%vec(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},grid\_sol\_trim\%loc\_n\_r,max\_id-\/1))}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01911}01911\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01912}01912\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01913}01913\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ copy\ other\ values}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01914}01914\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%val(1:id-\/1)\ =\ sol\_val\_loc(1:id-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01915}01915\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,1:id-\/1)\ =\ sol\_vec\_loc(:,:,1:id-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01916}01916\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (.not.remove\_next\_loc)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01917}01917\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%val(id:max\_id-\/1)\ =\ sol\_val\_loc(id+1:max\_id)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01918}01918\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,id:max\_id-\/1)\ =\ sol\_vec\_loc(:,:,id+1:max\_id)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01919}01919\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01920}01920\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01921}01921\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ adapt\ max\_id}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01922}01922\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (remove\_next\_loc)\ \textcolor{keywordflow}{then}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01923}01923\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max\_id\ =\ id-\/1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01924}01924\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01925}01925\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max\_id\ =\ max\_id-\/1}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01926}01926\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01927}01927\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01928}01928\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ clean\ up}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01929}01929\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\_val\_loc,sol\_vec\_loc)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01930}01930\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01931}01931\ \ \ \ \ \ \ \ \ \textcolor{keyword}{end\ subroutine\ }remove\_ev}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01932}01932\ \ \ \ \ \textcolor{keyword}{end\ function\ }\doxymbox{\hyperlink{namespaceslepc__ops_a04e354a69cfef46f88ef49cbe56547ab}{store\_results}}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01933}01933\ \ \ \ \ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01934}01934\ \textcolor{comment}{\ \ \ \ !>\ Stop\ PETSC\ and\ SLEPC.}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01935}01935\ \textcolor{comment}{\ \ \ \ !!}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01936}01936\ \textcolor{comment}{\ \ \ \ !!\ \(\backslash\)return\ ierr}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01937}\doxymbox{\hyperlink{namespaceslepc__ops_ae4204b9f599aee68ce8c259cec6ed041}{01937}}\ \ \ \ \ \textcolor{keyword}{integer\ }\textcolor{keyword}{function\ }\doxymbox{\hyperlink{namespaceslepc__ops_ae4204b9f599aee68ce8c259cec6ed041}{stop\_slepc}}(A,B,solver)\ \textcolor{keyword}{result}(ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01938}01938\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{character(*)},\ \textcolor{keywordtype}{parameter}\ ::\ rout\_name\ =\ \textcolor{stringliteral}{'stop\_SLEPC'}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01939}01939\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01940}01940\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ input\ /\ output}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01941}01941\ \ \ \ \ \ \ \ \ mat,\ \textcolor{keywordtype}{intent(in)}\ ::\ a,\ b\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!<\ matrices\ A\ and\ B\ in\ EV\ problem}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01942}01942\ \ \ \ \ \ \ \ \ eps,\ \textcolor{keywordtype}{intent(in)}\ ::\ solver\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!<\ EV\ solver}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01943}01943\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01944}01944\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ initialize\ ierr}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01945}01945\ \ \ \ \ \ \ \ \ ierr\ =\ 0}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01946}01946\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01947}01947\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01889}01889\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ variables}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01890}01890\ \ \ \ \ \ \ \ \ \ \ \ \ petscscalar,\ \textcolor{keywordtype}{allocatable}\ ::\ sol\_val\_loc(:)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ copy\ of\ sol\_val}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01891}01891\ \ \ \ \ \ \ \ \ \ \ \ \ petscscalar,\ \textcolor{keywordtype}{allocatable}\ ::\ sol\_vec\_loc(:,:,:)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ copy\ of\ sol\_vec}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01892}01892\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{logical}\ ::\ remove\_next\_loc\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ local\ copy\ of\ remove\_next}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01893}01893\ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01894}01894\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ only\ remove\ if\ faulty\ solutions\ are\ not\ optionally\ retained}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01895}01895\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacenum__vars_adc6255c76bb27f763817adc8e2d80658}{retain\_all\_sol}})\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01896}01896\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ id\ =\ id+1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ increment\ the\ solution}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01897}01897\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01898}01898\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ set\ up\ local\ remove\_next}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01899}01899\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ remove\_next\_loc\ =\ .false.}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01900}01900\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{present}(remove\_next))\ remove\_next\_loc\ =\ remove\_next}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01901}01901\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01902}01902\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ save\ old\ arrays}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01903}01903\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_val\_loc(max\_id))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01904}01904\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\_vec\_loc(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},grid\_sol\_trim\%loc\_n\_r,max\_id))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01905}01905\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_val\_loc\ =\ sol\%val}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01906}01906\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\_vec\_loc\ =\ sol\%vec}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01907}01907\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01908}01908\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ reallocate\ arrays}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01909}01909\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\%val,sol\%vec)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01910}01910\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (remove\_next\_loc)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01911}01911\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%val(id-\/1))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01912}01912\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%vec(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},grid\_sol\_trim\%loc\_n\_r,id-\/1))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01913}01913\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01914}01914\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%val(max\_id-\/1))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01915}01915\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{allocate}(sol\%vec(\doxymbox{\hyperlink{namespacex__vars_a2e8fe6c5fe1cf61704bf176925d2b02e}{n\_mod\_x}},grid\_sol\_trim\%loc\_n\_r,max\_id-\/1))}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01916}01916\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01917}01917\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01918}01918\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ copy\ other\ values}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01919}01919\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%val(1:id-\/1)\ =\ sol\_val\_loc(1:id-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01920}01920\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,1:id-\/1)\ =\ sol\_vec\_loc(:,:,1:id-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01921}01921\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (.not.remove\_next\_loc)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01922}01922\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%val(id:max\_id-\/1)\ =\ sol\_val\_loc(id+1:max\_id)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01923}01923\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sol\%vec(:,:,id:max\_id-\/1)\ =\ sol\_vec\_loc(:,:,id+1:max\_id)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01924}01924\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01925}01925\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01926}01926\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ adapt\ max\_id}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01927}01927\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (remove\_next\_loc)\ \textcolor{keywordflow}{then}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01928}01928\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max\_id\ =\ id-\/1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01929}01929\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01930}01930\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max\_id\ =\ max\_id-\/1}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01931}01931\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01932}01932\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01933}01933\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ clean\ up}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01934}01934\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{deallocate}(sol\_val\_loc,sol\_vec\_loc)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01935}01935\ \textcolor{keywordflow}{\ \ \ \ \ \ \ \ \ \ \ \ end\ if}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01936}01936\ \ \ \ \ \ \ \ \ \textcolor{keyword}{end\ subroutine\ }remove\_ev}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01937}01937\ \ \ \ \ \textcolor{keyword}{end\ function\ }\doxymbox{\hyperlink{namespaceslepc__ops_a04e354a69cfef46f88ef49cbe56547ab}{store\_results}}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01938}01938\ \ \ \ \ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01939}01939\ \textcolor{comment}{\ \ \ \ !>\ Stop\ PETSC\ and\ SLEPC.}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01940}01940\ \textcolor{comment}{\ \ \ \ !!}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01941}01941\ \textcolor{comment}{\ \ \ \ !!\ \(\backslash\)return\ ierr}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01942}\doxymbox{\hyperlink{namespaceslepc__ops_ae4204b9f599aee68ce8c259cec6ed041}{01942}}\ \ \ \ \ \textcolor{keyword}{integer\ }\textcolor{keyword}{function\ }\doxymbox{\hyperlink{namespaceslepc__ops_ae4204b9f599aee68ce8c259cec6ed041}{stop\_slepc}}(A,B,solver)\ \textcolor{keyword}{result}(ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01943}01943\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{character(*)},\ \textcolor{keywordtype}{parameter}\ ::\ rout\_name\ =\ \textcolor{stringliteral}{'stop\_SLEPC'}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01944}01944\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01945}01945\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ input\ /\ output}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01946}01946\ \ \ \ \ \ \ \ \ mat,\ \textcolor{keywordtype}{intent(in)}\ ::\ a,\ b\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!<\ matrices\ A\ and\ B\ in\ EV\ problem}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01947}01947\ \ \ \ \ \ \ \ \ eps,\ \textcolor{keywordtype}{intent(in)}\ ::\ solver\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{!<\ EV\ solver}}
 \DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01948}01948\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01949}01949\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ objects}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01950}01950\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epsdestroy(solver,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01951}01951\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ EPS\ solver'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01952}01952\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matdestroy(a,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01953}01953\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ matrix\ A'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01954}01954\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matdestroy(b,ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01955}01955\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ matrix\ B'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01956}01956\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01957}01957\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ stop\ SLEPC}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01958}01958\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }slepcfinalize(ierr)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01959}01959\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ Finalize\ SLEPC'})}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01960}01960\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01961}01961\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01962}01962\ \ \ \ \ \textcolor{keyword}{end\ function\ }\doxymbox{\hyperlink{namespaceslepc__ops_ae4204b9f599aee68ce8c259cec6ed041}{stop\_slepc}}}
-\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01963}01963\ \textcolor{keyword}{end\ module}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01949}01949\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ initialize\ ierr}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01950}01950\ \ \ \ \ \ \ \ \ ierr\ =\ 0}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01951}01951\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01952}01952\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01953}01953\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01954}01954\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ destroy\ objects}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01955}01955\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }epsdestroy(solver,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01956}01956\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ EPS\ solver'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01957}01957\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matdestroy(a,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01958}01958\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ matrix\ A'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01959}01959\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }matdestroy(b,ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01960}01960\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ destroy\ matrix\ B'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01961}01961\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01962}01962\ \ \ \ \ \ \ \ \ \textcolor{comment}{!\ stop\ SLEPC}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01963}01963\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }slepcfinalize(ierr)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01964}01964\ \ \ \ \ \ \ \ \ chckerr(\textcolor{stringliteral}{'Failed\ to\ Finalize\ SLEPC'})}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01965}01965\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01966}01966\ \ \ \ \ \ \ \ \ \textcolor{keyword}{call\ }\doxymbox{\hyperlink{namespacemessages_a6e6bfb084063e4cc91ee86e542043302}{lvl\_ud}}(-\/1)}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01967}01967\ \ \ \ \ \textcolor{keyword}{end\ function\ }\doxymbox{\hyperlink{namespaceslepc__ops_ae4204b9f599aee68ce8c259cec6ed041}{stop\_slepc}}}
+\DoxyCodeLine{\Hypertarget{SLEPC__ops_8f90_source_l01968}01968\ \textcolor{keyword}{end\ module}}
 
 \end{DoxyCode}
