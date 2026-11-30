@@ -24,7 +24,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">PB3D<span id="projectnumber">&#160;[2.58]</span>
+   <div id="projectname">PB3D<span id="projectnumber">&#160;[2.59]</span>
    </div>
    <div id="projectbrief">Ideal linear high-n MHD stability in 3-D</div>
   </td>
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_79bfbb93372d077d167795456ebbf4e5.html">Modules</a></li>  </ul>
+<li class="navelem"><a href="dir_00a5ac1fbba6263c07f6d1bb6330db36.html">Modules</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -388,10 +388,14 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>                <span class="keyword">call </span><a class="code hl_function" href="namespacevmec__vars.html#afe14ec328664d93b93c6dbda69df9175">dealloc_vmec</a></div>
 <div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>            <span class="keywordflow">case</span> (2)                                                            <span class="comment">! HELENA</span></div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>                <span class="keyword">call </span><a class="code hl_function" href="namespacehelena__vars.html#add7b3eea7306eca7fb45737ff915523f">dealloc_hel</a></div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="keywordflow">        end select</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="keywordflow">            case default</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>                <span class="keyword">call </span><a class="code hl_function" href="namespacemessages.html#a0da9248828de8b7480b99b47618e8310">print_err_msg</a>(<span class="stringliteral">&#39;No equilibrium style associated &amp;</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><span class="stringliteral"></span><span class="stringliteral">                    &amp;with &#39;</span>//trim(<a class="code hl_function" href="namespacestr__utilities.html#a0b97e51770725a3e98ed393d26681414">i2str</a>(<a class="code hl_variable" href="namespacenum__vars.html#a7d8763402037dbb80db19e2534ddf595">eq_style</a>)),<span class="stringliteral">&#39;dealloc_in&#39;</span>)</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>                error stop</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span><span class="keywordflow">        end select</span></div>
 </div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keyword">end subroutine </span><a class="code hl_function" href="namespaceinput__utilities.html#aa0cf7578f9c9ab6470f8bb8d025f1daf">dealloc_in</a></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><span class="keyword">end module </span><a class="code hl_namespace" href="namespaceinput__utilities.html">input_utilities</a></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keyword">end subroutine </span><a class="code hl_function" href="namespaceinput__utilities.html#aa0cf7578f9c9ab6470f8bb8d025f1daf">dealloc_in</a></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><span class="keyword">end module </span><a class="code hl_namespace" href="namespaceinput__utilities.html">input_utilities</a></div>
 <div class="ttc" id="ainterfacempi__utilities_1_1broadcast__var_html"><div class="ttname"><a href="interfacempi__utilities_1_1broadcast__var.html">mpi_utilities::broadcast_var</a></div><div class="ttdoc">Wrapper function to broadcast a single variable using MPI.</div><div class="ttdef"><b>Definition</b> <a href="MPI__utilities_8f90_source.html#l00067">MPI_utilities.f90:67</a></div></div>
 <div class="ttc" id="anamespacehelena__vars_html"><div class="ttname"><a href="namespacehelena__vars.html">helena_vars</a></div><div class="ttdoc">Variables that have to do with HELENA quantities.</div><div class="ttdef"><b>Definition</b> <a href="HELENA__vars_8f90_source.html#l00004">HELENA_vars.f90:4</a></div></div>
 <div class="ttc" id="anamespacehelena__vars_html_add7b3eea7306eca7fb45737ff915523f"><div class="ttname"><a href="namespacehelena__vars.html#add7b3eea7306eca7fb45737ff915523f">helena_vars::dealloc_hel</a></div><div class="ttdeci">subroutine, public dealloc_hel</div><div class="ttdoc">Deallocates HELENA quantities that are not used any more.</div><div class="ttdef"><b>Definition</b> <a href="HELENA__vars_8f90_source.html#l00040">HELENA_vars.f90:41</a></div></div>
@@ -402,6 +406,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="anamespaceinput__utilities_html_aa0cf7578f9c9ab6470f8bb8d025f1daf"><div class="ttname"><a href="namespaceinput__utilities.html#aa0cf7578f9c9ab6470f8bb8d025f1daf">input_utilities::dealloc_in</a></div><div class="ttdeci">subroutine, public dealloc_in()</div><div class="ttdoc">Cleans up input from equilibrium codes.</div><div class="ttdef"><b>Definition</b> <a href="#l00267">input_utilities.f90:268</a></div></div>
 <div class="ttc" id="anamespaceinput__utilities_html_ad9ce824c30b32041ab70f3fb191f06db"><div class="ttname"><a href="namespaceinput__utilities.html#ad9ce824c30b32041ab70f3fb191f06db">input_utilities::get_log</a></div><div class="ttdeci">logical function, public get_log(yes, ind)</div><div class="ttdoc">Queries for a logical value yes or no, where the default answer is also to be provided.</div><div class="ttdef"><b>Definition</b> <a href="#l00021">input_utilities.f90:22</a></div></div>
 <div class="ttc" id="anamespacemessages_html"><div class="ttname"><a href="namespacemessages.html">messages</a></div><div class="ttdoc">Numerical utilities related to giving output.</div><div class="ttdef"><b>Definition</b> <a href="messages_8f90_source.html#l00004">messages.f90:4</a></div></div>
+<div class="ttc" id="anamespacemessages_html_a0da9248828de8b7480b99b47618e8310"><div class="ttname"><a href="namespacemessages.html#a0da9248828de8b7480b99b47618e8310">messages::print_err_msg</a></div><div class="ttdeci">subroutine, public print_err_msg(err_msg, routine_name)</div><div class="ttdoc">Prints an error message that is either user-provided, or the name of the calling routine.</div><div class="ttdef"><b>Definition</b> <a href="messages_8f90_source.html#l00235">messages.f90:236</a></div></div>
 <div class="ttc" id="anamespacemessages_html_a84d5988f3ea5ca8dc2834032f896ae90"><div class="ttname"><a href="namespacemessages.html#a84d5988f3ea5ca8dc2834032f896ae90">messages::start_time</a></div><div class="ttdeci">subroutine, public start_time()</div><div class="ttdoc">Start a timer.</div><div class="ttdef"><b>Definition</b> <a href="messages_8f90_source.html#l00122">messages.f90:123</a></div></div>
 <div class="ttc" id="anamespacemessages_html_aa4a8d01563e92558e8a0875b075ec54c"><div class="ttname"><a href="namespacemessages.html#aa4a8d01563e92558e8a0875b075ec54c">messages::writo</a></div><div class="ttdeci">subroutine, public writo(input_str, persistent, error, warning, alert)</div><div class="ttdoc">Write output to file identified by output_i.</div><div class="ttdef"><b>Definition</b> <a href="messages_8f90_source.html#l00276">messages.f90:277</a></div></div>
 <div class="ttc" id="anamespacemessages_html_aed343894ae4a28ad6dfbd1d39aac64ff"><div class="ttname"><a href="namespacemessages.html#aed343894ae4a28ad6dfbd1d39aac64ff">messages::stop_time</a></div><div class="ttdeci">subroutine, public stop_time()</div><div class="ttdoc">Stop a timer.</div><div class="ttdef"><b>Definition</b> <a href="messages_8f90_source.html#l00133">messages.f90:134</a></div></div>
